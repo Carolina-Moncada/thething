@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Acessibilidade: foco sempre visível */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid theme('colors.brand.600');
+  outline-offset: 2px;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+
+/* Área de toque confortável em dispositivos móveis */
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select {
+    min-height: 44px;
+  }
+}
+
+/* ---- Impressão de cupom não fiscal ------------------------------------- */
+/* Formatos: 58mm, 80mm e A4. Acione via classes .recibo-58 / .recibo-80 / .recibo-a4 */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #area-impressao,
+  #area-impressao * {
+    visibility: visible;
+  }
+  #area-impressao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+.recibo-58 {
+  width: 58mm;
+  font-family: ui-monospace, monospace;
+  font-size: 9pt;
+}
+.recibo-80 {
+  width: 80mm;
+  font-family: ui-monospace, monospace;
+  font-size: 10pt;
+}
+.recibo-a4 {
+  width: 190mm;
+  font-family: inherit;
+  font-size: 12pt;
+}
